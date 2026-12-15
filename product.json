@@ -1,0 +1,33 @@
+{
+  "name": "Order Echo",
+  "slug": "order-echo",
+  "job": "Build controlled rerun pairs for tests that pass in isolation but fail in particular sequences.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "An engineer has a test that fails after a shared setup in three runs but passes in isolation. They need a small controlled rerun experiment from existing logs.",
+  "tables": {
+    "runs": "run names an execution, position is the unique test order in that run, test is a stable name and passed is boolean.",
+    "focus": "One row names the target test."
+  },
+  "method": "Sort each run. Consider only tests preceding the first target occurrence. Compute failure fractions with and without each preceding test. Rank observed differences and keep unpaired evidence explicit. Use a failing history to propose two sequences differing in one exposure.",
+  "handoff": "Inspect the denominators and rerun the pair under identical conditions. Add the outcomes to the history and reconsider the ranking.",
+  "limits": "Run order is observational. Shared setup, code versions and co-occurring tests can confound associations. The proposed pair does not establish causality.",
+  "checks": "Later tests are excluded. A predecessor present in every run has no control estimate. Duplicate positions fail.",
+  "pilot": "Measure the number of reruns needed to reproduce a known order issue compared with shuffled execution.",
+  "review": {
+    "change": "Both proposed rerun sequences are now available as unambiguous JSON arrays.",
+    "guide": "Read exposedSequence and controlSequence in matchedControls when test names contain commas or spaces.",
+    "test": "A single test named a, b is one array entry and remains distinct from two tests named a and b.",
+    "limit": "The comparison removes every occurrence of the proposed candidate before the first focus test."
+  },
+  "upgrade": {
+    "table": "matchedControls",
+    "title": "Find real controls in prior runs",
+    "guide": "For each proposed experiment, compare exact ordered prefixes with and without the candidate. A zero control count means you still need to run the experiment. Mixed controls warrant another trial.",
+    "example": "Run 2 already supplies a passing control for seed. An additional failure from the same empty prefix makes that evidence mixed.",
+    "change": "Matched control and exposure sequences to observed runs and added outcome-specific next steps.",
+    "limit": "Matching compares earlier test names and their order. Environment and input differences can still explain an apparent relationship."
+  },
+  "tip": "Check excluded runs before interpreting a failure difference. Only the first occurrence of the focus test in each observed run contributes an outcome."
+}

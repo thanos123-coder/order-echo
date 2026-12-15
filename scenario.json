@@ -1,0 +1,48 @@
+{
+  "title": "The control run also fails",
+  "note": "Mark pay in run 2 as failed. Failure rates with and without seed are both 100%, so the difference drops to zero and no rerun pair is proposed.",
+  "input": {
+    "runs": [
+      {
+        "run": "1",
+        "position": 1,
+        "test": "seed",
+        "passed": true
+      },
+      {
+        "run": "1",
+        "position": 2,
+        "test": "pay",
+        "passed": false
+      },
+      {
+        "run": "2",
+        "position": 1,
+        "test": "pay",
+        "passed": false
+      },
+      {
+        "run": "2",
+        "position": 2,
+        "test": "other",
+        "passed": true
+      }
+    ],
+    "focus": [
+      {
+        "test": "pay"
+      }
+    ]
+  },
+  "table": "ranking",
+  "expected": [
+    {
+      "test": "seed",
+      "withCount": 1,
+      "failedWith": 1,
+      "controlCount": 1,
+      "failedWithout": 1,
+      "difference": 0
+    }
+  ]
+}

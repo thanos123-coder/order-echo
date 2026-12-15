@@ -1,0 +1,19 @@
+{
+  "name": "order-echo",
+  "version": "0.2.0",
+  "description": "Build controlled rerun pairs for tests that pass in isolation but fail in particular sequences.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "order-echo": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

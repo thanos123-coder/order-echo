@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "run": "1",
+      "position": 1,
+      "test": "seed",
+      "passed": true
+    },
+    {
+      "run": "1",
+      "position": 2,
+      "test": "pay",
+      "passed": false
+    },
+    {
+      "run": "2",
+      "position": 1,
+      "test": "pay",
+      "passed": true
+    },
+    {
+      "run": "2",
+      "position": 2,
+      "test": "other",
+      "passed": true
+    }
+  ],
+  "focus": [
+    {
+      "test": "pay"
+    }
+  ]
+}
